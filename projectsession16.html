@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>📝 Todo List</h1>
+
+      <div class="input-row">
+        <input type="text" id="taskInput" placeholder="Nhập công việc..." />
+        <button>Thêm</button>
+      </div>
+
+      <ul id="taskList">
+        <li>Quét nhà</li>
+        <li>Giặt quần áo</li>
+      </ul>
+    </div>
+    <script>
+         let list = ["sale bat dong san ","nhan vien van phong" ];
+
+    let inputTask = document.getElementById("taskInput"); // nhập
+    let btn =document.getElementById("btn"); // buttton
+    let TaskList = document.getElementById("taskList");
+
+    btn.addEventListener('click',createTask);
+    inputTask.addEventListener('keypress', (e) => {
+        if(e.key === 'enter') {
+
+            createTask() ;
+        }
+    })
+
+
+    function createTask() {
+        let newInput = inputTask.value.trim();
+        if(newInput.trim() === '') {
+            alert("Vui lòng nhập tên công việc!");
+            return;
+        }
+
+        let newTask = {
+            id: Date.now(),
+            name: newInput,
+            status: false
+        }
+        list.push(newTask);
+        console.log("mảng hiện tại ",newInput);
+        inputTask.value =''
+        inputTask.focus();
+        renderTask();
+
+
+    }
+    function renderTask() {
+        TaskList.innerHTML=''
+
+
+            let showList = document.createElement('div') ;
+
+            TaskList.forEach((value) => { showList.innerHTML += `<li>
+        <ul>name: ${value.name} </ul>
+        <button>sửa</button>
+        <button>Xóa</button>
+
+    </li>`
+
+
+            });
+
+    </script>
+  </body>
+</html>
